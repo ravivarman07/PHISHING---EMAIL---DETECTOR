@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result - Phishing Email Detector</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a; color: #e2e8f0; margin: 0; padding: 32px 16px;
+    display: flex; align-items: center; justify-content: center; min-height: 100vh;
+  }
+  .wrap { max-width: 640px; width: 100%; }
+  .back { color: #94a3b8; text-decoration: none; font-size: 13px; }
+  .back:hover { color: #e2e8f0; }
+  .result-card {
+    margin-top: 20px; border-radius: 16px; padding: 32px;
+    border: 1px solid #1e293b;
+  }
+  .result-card.phishing { background: linear-gradient(135deg, #7f1d1d55, #0f172a); border-color: #ef4444; }
+  .result-card.safe { background: linear-gradient(135deg, #14532d55, #0f172a); border-color: #22c55e; }
+  .verdict { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+  .phishing .verdict { color: #f87171; }
+  .safe .verdict { color: #4ade80; }
+  .confidence { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+  .snippet {
+    background: #020617; border: 1px solid #1e293b; border-radius: 10px;
+    padding: 16px; font-size: 13px; color: #cbd5e1; line-height: 1.6;
+    white-space: pre-wrap; max-height: 200px; overflow-y: auto; margin-bottom: 20px;
+  }
+  .note { font-size: 12px; color: #64748b; line-height: 1.5; }
+  .rescan {
+    display: inline-block; margin-top: 24px; color: #22d3ee; text-decoration: none;
+    font-size: 13px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="{{ url_for('index') }}">&larr; Classify another email</a>
+
+    <div class="result-card {{ 'phishing' if label == 'Phishing' else 'safe' }}">
+      <div class="verdict">{{ '⚠️ Phishing' if label == 'Phishing' else '✅ Safe' }}</div>
+      <div class="confidence">
+        {% if confidence is not none %}
+          Confidence: {{ '%.1f' % (confidence * 100) }}%
+        {% endif %}
+      </div>
+      <div class="snippet">{{ email_text }}</div>
+      <div class="note">
+        This is a machine-learning classifier trained on a synthetic dataset for a
+        student mini project - it's a demonstration of the technique, not a
+        production-grade security tool. Always verify suspicious emails through
+        an official channel.
+      </div>
+    </div>
+
+    <a class="rescan" href="{{ url_for('index') }}">Classify another email &rarr;</a>
+  </div>
+</body>
+</html>

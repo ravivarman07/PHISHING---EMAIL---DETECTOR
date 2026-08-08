@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Email Detector</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #0f172a 0%, #020617 60%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: #0f172acc;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 560px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f472b6, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; color: #f8fafc; }
+  p.subtitle { color: #94a3b8; font-size: 14px; margin: 0 0 28px; line-height: 1.5; }
+  label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+  textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid #334155; background: #1e293b; color: #f1f5f9;
+    font-size: 14px; margin-bottom: 18px; font-family: inherit;
+    min-height: 160px; resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: #6366f1; }
+  button {
+    width: 100%; padding: 13px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #f472b6, #6366f1);
+    color: #0f172a; font-weight: 700; font-size: 14px; cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.9; }
+  .flash {
+    background: #7f1d1d33; border: 1px solid #ef4444; color: #fecaca;
+    padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 18px;
+  }
+  .examples {
+    margin-top: 20px; font-size: 12px; color: #64748b; line-height: 1.6;
+  }
+  .example-btn {
+    display: inline-block; background: #1e293b; border: 1px solid #334155;
+    color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-size: 11px;
+    cursor: pointer; margin: 4px 6px 0 0;
+  }
+  .example-btn:hover { border-color: #6366f1; color: #e2e8f0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🎣</div>
+    <h1>Phishing Email Detector</h1>
+    <p class="subtitle">
+      Paste an email's text below and the model will classify it as
+      <strong>Phishing</strong> or <strong>Safe</strong>, using a TF-IDF +
+      hand-engineered feature pipeline trained with scikit-learn.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('classify') }}" method="post">
+      <label for="email_text">Email text</label>
+      <textarea id="email_text" name="email_text" placeholder="Paste the email content here...">{{ prefill or '' }}</textarea>
+      <button type="submit">Classify Email</button>
+    </form>
+
+    <div class="examples">
+      Try an example:
+      <span class="example-btn" onclick="fillExample(1)">Suspicious "account suspended"</span>
+      <span class="example-btn" onclick="fillExample(2)">Normal work email</span>
+    </div>
+  </div>
+
+  <script>
+    const examples = {
+      1: "Dear Customer, your account has been suspended due to unusual activity. Verify your identity immediately at http://secure-verify-account.com/login or your account will be permanently closed within 24 hours.",
+      2: "Hi team, just a reminder that the sprint review is at 3pm today. Please push your PRs before then. Thanks!"
+    };
+    function fillExample(n) {
+      document.getElementById('email_text').value = examples[n];
+    }
+  </script>
+</body>
+</html>

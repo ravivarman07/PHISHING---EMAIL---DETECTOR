@@ -1,0 +1,36 @@
+Phishing Email Detection - Model Evaluation Report
+=======================================================
+
+Best model: Logistic Regression
+Test accuracy: 1.0000
+
+All models compared:
+  - Logistic Regression: 1.0000
+  - Naive Bayes: 1.0000
+  - Random Forest: 1.0000
+
+Classification report (best model):
+              precision    recall  f1-score   support
+
+  Legitimate       1.00      1.00      1.00        63
+    Phishing       1.00      1.00      1.00        62
+
+    accuracy                           1.00       125
+   macro avg       1.00      1.00      1.00       125
+weighted avg       1.00      1.00      1.00       125
+
+Confusion matrix (rows=actual, cols=predicted) [Legit, Phishing]:
+[[63  0]
+ [ 0 62]]
+
+Generalization sanity checks (hand-written, non-template emails):
+  [correct] expected=Phishing   predicted=Phishing   "We noticed unusual sign-in activity on your account. To keep your acco..."
+  [correct] expected=Phishing   predicted=Phishing   "Your package could not be delivered due to an unpaid customs fee of $2..."
+  [correct] expected=Phishing   predicted=Phishing   "Your streaming subscription payment was declined. Update your card det..."
+  [correct] expected=Legitimate predicted=Legitimate "Hey, are we still on for lunch tomorrow at 1pm? Let me know if you nee..."
+  [correct] expected=Legitimate predicted=Legitimate "Attached is the invoice for this month's services. Let us know if you ..."
+  [correct] expected=Legitimate predicted=Legitimate "Reminder: the design review moved to 3pm today in the main conference ..."
+  [WRONG] expected=Phishing   predicted=Legitimate "URGENT!!! Your account access will be REVOKED. Click http://192.168.5...."
+  [correct] expected=Legitimate predicted=Legitimate "Here is the link to the shared drive folder with the Q3 slides: http:/..."
+  [correct] expected=Phishing   predicted=Phishing   "Dear user, unusual activity detected. Confirm your identity at http://..."
+  8/9 hand-written sanity checks correct
